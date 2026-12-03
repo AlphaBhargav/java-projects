@@ -1,1 +1,162 @@
+import javax.swing.*;
 
+public class Calculator {
+
+    public static void main(String[] args) {
+
+        JFrame frame = new JFrame("Password Protected Calculator");
+        frame.setLayout(null);
+
+        // Password
+        JLabel label1 = new JLabel("Enter Password:");
+        label1.setBounds(20, 20, 120, 30);
+
+        JPasswordField passwordField = new JPasswordField();
+        passwordField.setBounds(150, 20, 150, 30);
+
+        JButton loginButton = new JButton("Login");
+        loginButton.setBounds(320, 20, 90, 30);
+
+        // Calculator Components
+        JLabel label2 = new JLabel("Enter First Number:");
+        label2.setBounds(20, 80, 150, 30);
+
+        JTextField num1 = new JTextField();
+        num1.setBounds(180, 80, 150, 30);
+
+        JLabel label3 = new JLabel("Enter Second Number:");
+        label3.setBounds(20, 130, 150, 30);
+
+        JTextField num2 = new JTextField();
+        num2.setBounds(180, 130, 150, 30);
+
+        JLabel result = new JLabel("Result:");
+        result.setBounds(20, 250, 300, 30);
+
+        JButton addButton = new JButton("Add");
+        addButton.setBounds(20, 190, 80, 30);
+
+        JButton subButton = new JButton("Sub");
+        subButton.setBounds(110, 190, 80, 30);
+
+        JButton mulButton = new JButton("Multiply");
+        mulButton.setBounds(200, 190, 100, 30);
+
+        JButton divideButton = new JButton("Divide");
+        divideButton.setBounds(320, 190, 100, 30);
+
+        // Hide calculator initially
+        label2.setVisible(false);
+        num1.setVisible(false);
+        label3.setVisible(false);
+        num2.setVisible(false);
+        addButton.setVisible(false);
+        subButton.setVisible(false);
+        mulButton.setVisible(false);
+        divideButton.setVisible(false);
+        result.setVisible(false);
+
+        // Login Button
+        loginButton.addActionListener(e -> {
+
+            String password = new String(passwordField.getPassword());
+
+            if (password.equals("bhargav_029")) {
+
+                label2.setVisible(true);
+                num1.setVisible(true);
+
+                label3.setVisible(true);
+                num2.setVisible(true);
+
+                addButton.setVisible(true);
+                subButton.setVisible(true);
+                mulButton.setVisible(true);
+                divideButton.setVisible(true);
+
+                result.setVisible(true);
+
+                JOptionPane.showMessageDialog(frame, "Login Successful!");
+
+            } else {
+
+                JOptionPane.showMessageDialog(frame, "Wrong Password!");
+
+            }
+
+        });
+
+        // Add
+        addButton.addActionListener(e -> {
+
+            int a = Integer.parseInt(num1.getText());
+            int b = Integer.parseInt(num2.getText());
+
+            result.setText("Result: " + (a + b));
+
+        });
+
+        // Subtract
+        subButton.addActionListener(e -> {
+
+            int a = Integer.parseInt(num1.getText());
+            int b = Integer.parseInt(num2.getText());
+
+            result.setText("Result: " + (a - b));
+
+        });
+
+        // Multiply
+        mulButton.addActionListener(e -> {
+
+            int a = Integer.parseInt(num1.getText());
+            int b = Integer.parseInt(num2.getText());
+
+            result.setText("Result: " + (a * b));
+
+        });
+
+        // Divide
+        divideButton.addActionListener(e -> {
+
+            int a = Integer.parseInt(num1.getText());
+            int b = Integer.parseInt(num2.getText());
+
+            if (b == 0) {
+
+                result.setText("Cannot divide by zero!");
+
+            } else {
+
+                double ans = (double) a / b;
+                result.setText("Result: " + ans);
+
+            }
+
+        });
+
+        // Add Components
+        frame.add(label1);
+        frame.add(passwordField);
+        frame.add(loginButton);
+
+        frame.add(label2);
+        frame.add(num1);
+
+        frame.add(label3);
+        frame.add(num2);
+
+        frame.add(addButton);
+        frame.add(subButton);
+        frame.add(mulButton);
+        frame.add(divideButton);
+
+        frame.add(result);
+
+        // Frame Settings
+        frame.setSize(470, 350);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+    }
+}
